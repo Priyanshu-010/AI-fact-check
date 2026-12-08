@@ -10,6 +10,10 @@ from app.models.source import Source
 from app.schemas.fact_check import FactCheckCreate, FactCheckResponse
 from app.services.fact_checker import fact_check_claim
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 router = APIRouter(
   prefix="/fact-checks",
@@ -88,9 +92,11 @@ async def create_fact_check(
   except Exception:
     await db.rollback()
 
+    logger.exception("Fact check creation failed")
+
     raise HTTPException(
-      status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-      detail="Fact check could not be completed. Please try again.",
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        detail="Fact check could not be completed. Please try again.",
     )
 
 # Get Fact Checks Endpoint
