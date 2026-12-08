@@ -28,7 +28,7 @@ async def create_fact_check(
   db: AsyncSession = Depends(get_db),
 ):
   try:
-    # Run the AI fact-checking pipeline
+    # Run the AI fact checking pipeline
     result = await fact_check_claim(data.claim)
 
     evidence_by_url = {
@@ -36,7 +36,7 @@ async def create_fact_check(
       for item in result.get("evidence", [])
     }
 
-    # Create the fact-check record
+    # Create the fact check record
     fact_check = FactCheck(
       user_id=user_id,
       claim=data.claim,
@@ -94,7 +94,7 @@ async def create_fact_check(
     )
 
 # Get Fact Checks Endpoint
-from sqlalchemy.orm import selectinload  # <-- Add this import
+from sqlalchemy.orm import selectinload  
 
 # Get Fact Checks Endpoint
 @router.get(
@@ -108,7 +108,7 @@ async def get_fact_checks(
   result = await db.execute(
     select(FactCheck)
     .where(FactCheck.user_id == user_id)
-    # Tell SQLAlchemy to fetch the related sources in the same execution block
+    # Tells SQLAlchemy to fetch the related sources in the same execution block
     .options(selectinload(FactCheck.sources)) 
     .order_by(FactCheck.created_at.desc())
   )
